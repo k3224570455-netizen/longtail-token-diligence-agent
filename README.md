@@ -110,15 +110,13 @@ Excerpt of the generated brief:
 
 ## Screenshots
 
-This is a CLI tool, so "screenshots" are the generated artifacts themselves:
+![Agent overview](docs/demo-overview.png)
 
-1. **The brief** -- see the two full examples in [`examples/`](examples/)
-   (every number carries a `Source:` line).
-2. **The pipeline test** -- `python tests/test_offline_fixture.py` prints an
-   11-point PASS/FAIL checklist covering resolution, all six data sections,
-   source citation and synthetic-data labelling.
+![Live GitHub Actions run producing the JUP brief](docs/demo-run.png)
 
-(A demo video walkthrough is linked here in the hackathon submission.)
+![How the CoinGecko Pro API drives each section](docs/demo-api.png)
+
+The full generated briefs are in [`examples/`](examples/) — every number carries a `Source:` line. A live brief produced by GitHub Actions with a real CoinGecko Pro API key is [`examples/actions_JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN.md`](examples/actions_JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN.md).
 
 ## How CoinGecko API is used
 
