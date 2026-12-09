@@ -52,6 +52,17 @@ def build_client(args) -> object:
             "liquidity, holders) require a key and will be reported as data gaps.",
             file=sys.stderr,
         )
+    else:
+        # Safe diagnostics only: never print the key itself, just its shape,
+        # so CI logs can distinguish "key not injected" from "key malformed".
+        print(
+            "[agent] Key check: present=yes "
+            f"length={len(api_key)} "
+            f"starts_cg={api_key.startswith('CG-')} "
+            f"has_whitespace={any(ch.isspace() for ch in api_key)} "
+            f"mode={client.mode}",
+            file=sys.stderr,
+        )
     return client
 
 
