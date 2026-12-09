@@ -40,7 +40,7 @@ jobs:
 
       - name: Verify API key secret is configured
         env:
-          COINGECKO_API_KEY: <redacted>
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
         run: |
           if [ -z "$COINGECKO_API_KEY" ]; then
             echo "::error::Repository secret COINGECKO_API_KEY is not set. Add it under Settings > Secrets and variables > Actions."
@@ -50,7 +50,7 @@ jobs:
 
       - name: Run the agent
         env:
-          COINGECKO_API_KEY: <redacted>
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
         run: |
           SAFE_NAME=$(printf '%s' "${{ inputs.token }}" | tr -c 'a-zA-Z0-9._-' '_')
           echo "SAFE_NAME=$SAFE_NAME" >> "$GITHUB_ENV"
